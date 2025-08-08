@@ -67,7 +67,7 @@ const generateBotResponse = async (incomingMessageDiv) => {
     const apiResponseText = data.candidates[0].content.parts[0].text.replace(/\*\*(.*?)\*\*/g, "$1").trim();
     messageElement.innerText = apiResponseText;
 
-    // ✅ Scroll after message is added
+    //  Scroll after message is added
     setTimeout(() => {
       chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: "smooth" });
     }, 100);
@@ -116,7 +116,7 @@ const handleOutgoingMessage = (e) => {
     const incomingMessageDiv = createMessageElement(messageContent, "bot-message", "thinking");
     chatBody.appendChild(incomingMessageDiv);
 
-    // ✅ Scroll after thinking message too
+    //  Scroll after thinking message too
     chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: "smooth" });
 
     generateBotResponse(incomingMessageDiv);
@@ -158,3 +158,4 @@ fileCancelButton.addEventListener("click", () => {
 
 sendMessageButton.addEventListener("click", (e) => handleOutgoingMessage(e));
 document.querySelector("#file-upload").addEventListener("click", () => fileInput.click());
+
